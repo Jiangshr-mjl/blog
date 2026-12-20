@@ -22,6 +22,11 @@ exclude:
   - Gemfile.lock
   - vendor
   - scripts
+  # 暂停发布足迹。移除以下四项即可恢复页面和导航入口。
+  - map.html
+  - assets/css/footprints.css
+  - assets/js/footprints.js
+  - assets/vendor/leaflet
 defaults:
   - scope:
       path: ""

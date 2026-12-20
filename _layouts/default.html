@@ -40,7 +40,10 @@
     <nav class="site-nav" aria-label="Main navigation">
       <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
       <a href="{{ '/archive/' | relative_url }}"{% if page.url == '/archive/' %} aria-current="page"{% endif %}>Archive</a>
-      <a href="{{ '/map/' | relative_url }}"{% if page.url == '/map/' %} aria-current="page"{% endif %}>Map</a>
+      {% assign map_page = site.pages | where: 'footprints', true | first %}
+      {% if map_page %}
+      <a href="{{ map_page.url | relative_url }}"{% if page.url == map_page.url %} aria-current="page"{% endif %}>Map</a>
+      {% endif %}
       <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
       <button class="theme-toggle" type="button" aria-label="Activate dark mode" hidden><span class="theme-moon">{% include icon.html name='moon' %}</span><span class="theme-sun">{% include icon.html name='sun' %}</span></button>
     </nav>
