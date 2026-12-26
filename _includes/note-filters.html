@@ -1,0 +1,15 @@
+{% comment %}The section links work without JS. Each filter keeps its original count and destination.{% endcomment %}
+{% unless include.archive %}{% assign archive_path = '/archive/' | relative_url %}{% endunless %}
+<nav class="filters" aria-label="{{ include.label }}" lang="en">
+  <a href="{{ archive_path }}#all-posts" data-category="" aria-current="true">All notes{% if include.archive %} <span class="category-count">{{ site.posts.size }}</span>{% endif %}</a>
+  {% for category in site.data.categories %}
+    {% capture category_count %}{% include category-count.html name=category.name %}{% endcapture %}
+    {% assign total = category_count | plus: 0 %}
+    <a class="category-link" href="{{ archive_path }}#{{ category.id }}" data-category="{{ category.name | escape }}"{% if total == 0 %} data-empty{% endif %}
+       aria-label="{{ category.name }}: {{ total }} {% if total == 1 %}note{% else %}notes{% endif %}">
+      <span class="category-name">{{ category.name }}</span> <span class="category-count" aria-hidden="true">{{ total }}</span>
+    </a>
+  {% endfor %}
+  {% assign others_count = site.categories.Others.size | default: 0 %}
+  <a class="category-link" href="{{ archive_path }}#others" data-category="Others"{% if others_count == 0 %} data-empty{% endif %}>Others <span class="category-count">{{ others_count }}</span></a>
+</nav>

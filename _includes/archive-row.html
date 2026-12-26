@@ -1,6 +1,5 @@
-<li class="archive-row">
-  <time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: '%b %d' }}</time>
-  <a class="archive-title" href="{{ include.post.url | relative_url }}">{{ include.post.display_title | default: include.post.title | escape }}</a>
-  {% assign row_categories = include.post.categories | join: '|' | replace: 'Talking', 'Thinking' | split: '|' | uniq %}
-  <span class="archive-category">{{ row_categories | join: ' · ' | escape }}</span>
+<li class="archive-row" data-categories="{{ include.post.categories | join: '|' | replace: 'Talking', 'Thinking' | escape }}">
+  <time datetime="{{ include.post.date | date_to_xmlschema }}" aria-label="{{ include.post.date | date: '%b %d' }}">{{ include.post.date | date: '%m.%d' }}</time>
+  <h3><a class="archive-title" href="{{ include.post.url | relative_url }}"{% if include.post.lang == 'en' or include.post.categories contains 'Others' %} lang="en"{% endif %}>{{ include.post.display_title | default: include.post.title | escape }}</a></h3>
+  <span class="archive-category">{% include post-categories.html post=include.post archive=true %}</span>
 </li>

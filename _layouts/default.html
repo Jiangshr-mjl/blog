@@ -14,7 +14,7 @@
   <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
   <meta name="color-scheme" content="light dark">
   <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
-  <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/cloud.svg' | relative_url }}">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="{{ '/assets/images/jsr/favicon.svg' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   {% if page.footprints %}
   <link rel="stylesheet" href="{{ '/assets/vendor/leaflet/leaflet.css' | relative_url }}">
@@ -32,32 +32,40 @@
   <script src="{{ '/assets/js/pageviews.js' | relative_url }}" data-site-url="{{ site.url | escape }}" defer></script>
   {% endif %}
 </head>
-<body>
+<body{% if page.url == '/' %} class="home"{% endif %}>
   {% include symbols.html %}
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header shell">
-    <a class="brand" href="{{ '/' | relative_url }}" aria-label="Cloud's Notes — Home">{% include icon.html name='cloud' %}<span>Cloud’s Notes<span class="brand-dot">.</span></span></a>
-    <nav class="site-nav" aria-label="Main navigation">
-      <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
-      <a href="{{ '/archive/' | relative_url }}"{% if page.url == '/archive/' %} aria-current="page"{% endif %}>Archive</a>
-      {% assign map_page = site.pages | where: 'footprints', true | first %}
-      {% if map_page %}
-      <a href="{{ map_page.url | relative_url }}"{% if page.url == map_page.url %} aria-current="page"{% endif %}>Map</a>
-      {% endif %}
-      <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
-      <button class="theme-toggle" type="button" aria-label="Activate dark mode" hidden><span class="theme-moon">{% include icon.html name='moon' %}</span><span class="theme-sun">{% include icon.html name='sun' %}</span></button>
-    </nav>
+  <header class="mast">
+    <div class="site-header shell">
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="Cloud's Notes — Home">
+        <picture class="brand-logo" aria-hidden="true">
+          <source media="(max-width: 690px)" srcset="{{ '/assets/images/jsr/JSR-small.svg' | relative_url }}">
+          <img src="{% if page.url == '/' %}{{ '/assets/images/jsr/JSR-white.svg' | relative_url }}{% else %}{{ '/assets/images/jsr/JSR.svg' | relative_url }}{% endif %}" width="128" height="84" alt="">
+        </picture>
+        <span lang="en">Cloud’s Notes<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation" lang="en">
+        <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
+        <a href="{{ '/archive/' | relative_url }}"{% if page.url == '/archive/' %} aria-current="page"{% endif %}>Archive</a>
+        {% assign map_page = site.pages | where: 'footprints', true | first %}
+        {% if map_page %}
+        <a href="{{ map_page.url | relative_url }}"{% if page.url == map_page.url %} aria-current="page"{% endif %}>Map</a>
+        {% endif %}
+        <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
+        <button class="theme-toggle" type="button" aria-label="Activate dark mode" hidden>{% include icon.html name='moon' class='theme-moon' %}{% include icon.html name='sun' class='theme-sun' %}</button>
+      </nav>
+    </div>
   </header>
   <main id="main" class="main-content" tabindex="-1">{{ content }}</main>
   <footer class="site-footer shell">
     <div class="footer-copy">
-      <p class="footer-note">Being a cloud.</p>
+      <p class="footer-note" lang="en">Being a cloud.</p>
       {% if site.busuanzi.enabled and jekyll.environment == 'production' %}
       <p id="busuanzi_container_site_pv" class="footer-pageviews" style="display:none">全站浏览 <span id="busuanzi_value_site_pv"></span> 次 · <a href="https://busuanzi.ibruce.info/" rel="external">不蒜子</a></p>
       {% endif %}
     </div>
     <div class="footer-right">
-      <nav aria-label="Footer navigation"><a href="{{ site.github_url }}">GitHub</a><a href="{{ '/subscribe/' | relative_url }}">RSS</a></nav>
+      <nav aria-label="Footer navigation"><a href="{{ site.github_url }}">GitHub</a><a href="{{ '/subscribe/' | relative_url }}">{% include icon.html name='rss' %} RSS</a></nav>
       <span>© {{ site.time | date: '%Y' }} {{ site.author }}</span>
     </div>
   </footer>
