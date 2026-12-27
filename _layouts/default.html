@@ -14,7 +14,7 @@
   <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
   <meta name="color-scheme" content="light dark">
   <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
-  <link rel="icon" type="image/svg+xml" sizes="any" href="{{ '/assets/images/jsr/favicon.svg' | relative_url }}">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="{{ '/assets/images/logo/favicon.svg' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   {% if page.footprints %}
   <link rel="stylesheet" href="{{ '/assets/vendor/leaflet/leaflet.css' | relative_url }}">
@@ -39,8 +39,8 @@
     <div class="site-header shell">
       <a class="brand" href="{{ '/' | relative_url }}" aria-label="Cloud's Notes — Home">
         <picture class="brand-logo" aria-hidden="true">
-          <source media="(max-width: 690px)" srcset="{{ '/assets/images/jsr/JSR-small.svg' | relative_url }}">
-          <img src="{% if page.url == '/' %}{{ '/assets/images/jsr/JSR-white.svg' | relative_url }}{% else %}{{ '/assets/images/jsr/JSR.svg' | relative_url }}{% endif %}" width="128" height="84" alt="">
+          <source media="(max-width: 690px)" srcset="{{ '/assets/images/logo/JSR-small.svg' | relative_url }}">
+          <img src="{% if page.url == '/' %}{{ '/assets/images/logo/JSR-white.svg' | relative_url }}{% else %}{{ '/assets/images/logo/JSR.svg' | relative_url }}{% endif %}" width="128" height="84" alt="">
         </picture>
         <span lang="en">Cloud’s Notes<span class="brand-dot">.</span></span>
       </a>
