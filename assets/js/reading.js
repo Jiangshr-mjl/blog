@@ -24,28 +24,83 @@
   }
 
   if (toc) {
-    const headings = Array.from(toc.querySelectorAll('a'), link => ({
-      link, target: document.getElementById(decodeURIComponent(link.hash.slice(1)))
-    })).filter(item => item.target);
-    for (const {link, target} of headings) {
+    const wide = window.matchMedia('(min-width: 1200px)');
+    const list = toc.querySelector('.toc-list');
+    const summary = toc.querySelector('summary');
+    const label = summary.querySelector('.toc-current');
+    const headings = [];
+    const ancestors = [];
+
+    // Nest the static links under the nearest lower heading, even if a level was skipped.
+    for (const link of list.querySelectorAll('a')) {
+      const target = document.getElementById(link.getAttribute('href').slice(1));
+      if (!target || !article.contains(target)) continue;
+      const item = link.parentElement;
+      const level = Number(item.dataset.level);
+      while (ancestors.length && ancestors.at(-1).level >= level) ancestors.pop();
+      const parent = ancestors.at(-1);
+      if (parent) {
+        if (!parent.children) {
+          const children = document.createElement('ol');
+          children.id = 'toc-children-' + headings.length;
+          while (document.getElementById(children.id)) children.id += '-';
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'toc-toggle';
+          button.setAttribute('aria-label', parent.link.textContent);
+          button.setAttribute('aria-controls', children.id);
+          button.setAttribute('aria-expanded', 'true');
+          button.addEventListener('click', () => {
+            children.hidden = !children.hidden;
+            button.setAttribute('aria-expanded', String(!children.hidden));
+          });
+          parent.link.after(button, children);
+          parent.children = children;
+        }
+        parent.children.append(item);
+      }
+      item.dataset.level = ancestors.length + 2;
+      const heading = {link, target, level};
+      headings.push(heading);
+      ancestors.push(heading);
       target.tabIndex = -1;
-      link.addEventListener('click', () => {
-        if (!window.matchMedia('(min-width: 1200px)').matches) toc.open = false;
-      });
     }
+    toc.parentElement.classList.add('is-ready');
+
+    // Keep the current entry in view without moving the article or stealing focus.
     let active, pending;
+    function reveal() {
+      if (!toc.open || !active || list.scrollHeight <= list.clientHeight) return;
+      let link = active.link;
+      while (link.closest('ol[hidden]')) link = link.closest('ol[hidden]').parentElement.firstElementChild;
+      const entry = link.getBoundingClientRect();
+      const box = list.getBoundingClientRect();
+      if (entry.top < box.top) list.scrollTop += entry.top - box.top;
+      else if (entry.bottom > box.bottom) list.scrollTop += entry.bottom - box.bottom;
+    }
     function highlight() {
       pending = false;
-      const threshold = Math.min(172, innerHeight * .22);
-      let current = headings[0];
+      const threshold = (wide.matches ? 0 : summary.offsetHeight) + 64;
+      let current;
       for (const heading of headings) {
-        if (heading.target.getBoundingClientRect().top > threshold) break;
+        const top = heading.target.getBoundingClientRect().top;
+        if (top > threshold && (current || top >= innerHeight)) break;
         current = heading;
       }
+      // Near the end several anchors can share a scroll position. Respect the selected one.
+      const remaining = document.documentElement.scrollHeight - innerHeight - window.scrollY;
+      if (remaining <= 32) {
+        const target = article.querySelector(':target');
+        const selected = target && headings.find(heading => heading.target === target);
+        if (selected && target.getBoundingClientRect().top >= 0) current = selected;
+        else if (window.scrollY > 0 && remaining <= 1) current = headings.at(-1);
+      }
       if (active === current) return;
-      if (active) active.link.removeAttribute('aria-current');
+      active?.link.removeAttribute('aria-current');
       active = current;
-      active.link.setAttribute('aria-current', 'location');
+      active?.link.setAttribute('aria-current', 'location');
+      label.textContent = active?.link.textContent || '';
+      reveal();
     }
     function schedule() {
       if (pending) return;
@@ -53,8 +108,33 @@
       requestAnimationFrame(highlight);
     }
     window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('hashchange', schedule);
     window.addEventListener('resize', schedule);
     window.addEventListener('load', schedule);
+    if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(article);
+    toc.addEventListener('toggle', () => {
+      if (!toc.open) return;
+      if (!wide.matches && list.getBoundingClientRect().bottom > innerHeight) {
+        summary.scrollIntoView({block: 'start'});
+      }
+      reveal();
+    });
+    toc.addEventListener('click', event => {
+      if (!wide.matches && event.target.closest('a') && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+        toc.open = false;
+      }
+    });
+    toc.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && toc.open) {
+        toc.open = false;
+        summary.focus({preventScroll: true});
+      }
+    });
+    function dismiss(event) {
+      if (!wide.matches && toc.open && !toc.contains(event.target)) toc.open = false;
+    }
+    document.addEventListener('click', dismiss);
+    document.addEventListener('focusin', dismiss);
     highlight();
   }
 

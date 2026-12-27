@@ -6,32 +6,45 @@ layout: default
   {% assign fragments = content | split: '<h' %}
   {% for fragment in fragments offset:1 %}
     {% assign level = fragment | slice: 0, 1 %}
-    {% if level == '2' or level == '3' %}
+    {% if level >= '2' and level <= '6' %}
       {% assign heading = fragment | split: '</h' | first %}
-      {% if heading contains 'id="' %}
-        {% assign heading_id = heading | split: 'id="' | last | split: '"' | first %}
-        {% assign heading_label = heading | prepend: '<h' | strip_html %}
+      {% assign opening_tag = heading | split: '>' | first %}
+      {% if opening_tag contains ' id="' %}
+        {% assign heading_id = opening_tag | split: ' id="' | last | split: '"' | first %}
+        {% assign heading_label = heading | prepend: '<h' | strip_html | strip %}
+        {% if heading_id == '' or heading_label == '' %}{% continue %}{% endif %}
         {% assign toc_count = toc_count | plus: 1 %}
-        <li class="toc-level-{{ level }}"><a href="#{{ heading_id | escape }}">{{ heading_label | escape_once }}</a></li>
+        <li data-level="{{ level }}"><a href="#{{ heading_id | escape_once }}">{{ heading_label | escape_once }}</a></li>
       {% endif %}
     {% endif %}
   {% endfor %}
 {% endcapture %}
 <div class="post-shell shell"{% if page.lang == 'en' or page.categories contains 'Others' %} lang="en"{% endif %}>
-  <header class="post-header reading-width">
-    <div class="post-meta">
-      <a class="back-link" href="{{ '/archive/' | relative_url }}">← All notes</a>
-      {% include post-categories.html post=page %}<span class="meta-dot" aria-hidden="true">·</span><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %d, %Y' }}</time>
-      {% if site.busuanzi.enabled and jekyll.environment == 'production' %}
-      <span id="busuanzi_container_page_pv" class="post-pageviews" style="display:none"><span class="meta-dot" aria-hidden="true">·</span><span id="busuanzi_value_page_pv"></span> 次浏览</span>
-      {% endif %}
-    </div>
-    <h1>{{ page.display_title | default: page.title | escape }}</h1>
-    {% if page.description %}<p class="post-deck">{{ page.description | escape }}</p>{% endif %}
-  </header>
   <div class="post-body-wrap">
-    {% if toc_count >= 3 %}
-    <aside class="post-toc" aria-label="Table of contents"><details open><summary>On this page</summary><ol>{{ toc_links }}</ol></details></aside>
+    <header class="post-header reading-width">
+      <div class="post-meta">
+        <a class="back-link" href="{{ '/archive/' | relative_url }}">← All notes</a>
+        {% include post-categories.html post=page %}<span class="meta-dot" aria-hidden="true">·</span><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %d, %Y' }}</time>
+        {% if site.busuanzi.enabled and jekyll.environment == 'production' %}
+        <span id="busuanzi_container_page_pv" class="post-pageviews" style="display:none"><span class="meta-dot" aria-hidden="true">·</span><span id="busuanzi_value_page_pv"></span> 次浏览</span>
+        {% endif %}
+      </div>
+      <h1>{{ page.display_title | default: page.title | escape }}</h1>
+      {% if page.description %}<p class="post-deck">{{ page.description | escape }}</p>{% endif %}
+    </header>
+    {% if toc_count > 0 %}
+    <nav class="post-toc" aria-label="Table of contents">
+      <details open>
+        <summary>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 5h16M4 12h2m4 0h10M4 19h2m4 0h10"/>
+          </svg>
+          <span lang="en">On this page</span>
+          <span class="toc-current" aria-hidden="true"></span>
+        </summary>
+        <ol class="toc-list">{{ toc_links }}</ol>
+      </details>
+    </nav>
     {% endif %}
     <article class="prose reading-width">{{ content }}</article>
   </div>
