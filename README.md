@@ -1,15 +1,28 @@
-诶，跟你讲个好笑的事儿。
+<p align="center">
+  我的故事像一朵朵云，<br>
+  欢迎每位过路的人<br>
+  摘下自己喜欢的那一朵。
+</p>
 
-我翻了翻[九月写的回顾](https://jiangshr-mjl.github.io/blog/recording/2026/09/27/Recording1-26年9月回顾.html)。那会儿刚到上海，跟好久没见的朋友从南京路一路逛到外滩，又逛到了北外滩。
+<p align="center">
+  有的还沾着故乡的雨水，<br>
+  有的藏着异乡的晚霞，<br>
+  还有的，连我自己也说不清<br>
+  是从哪儿飘来的。
+</p>
 
-你猜我怎么写那天晚上的？
+<p align="center">
+  倘若有那么一朵，<br>
+  恰巧也装着你的某段回忆，<br>
+  那便再好不过了。
+</p>
 
-> 体验非常不错的一个晚上。
+<p align="center">
+  说来有趣，<br>
+  素未谋面的我们，<br>
+  竟也曾在同一朵云下相逢。
+</p>
 
-哈哈哈哈哈，怎么跟写大众点评似的。
-
-再往上一看，显示器连不上这件事，我倒是写得挺详细的，连怀疑视频线功率不够都记下来了。
-
-下次见面，咱俩也出去走走呗。想听听你最近过得怎么样。
-
-这回我争取[多写两句](https://jiangshr-mjl.github.io/blog/)。
+<p align="center">
+  <a href="https://jiangshr-mjl.github.io/blog/">Cloud’s Notes ↗</a>
+</p>
