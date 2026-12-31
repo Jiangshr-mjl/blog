@@ -1,6 +1,6 @@
 # Cloud’s Notes
 
-A quiet, cloud-inspired personal notebook, built with Jekyll and hosted on GitHub Pages.
+A quiet, cloud-inspired personal notebook, built with Jekyll and hosted at [jiangshr-mjl.github.io/blog/](https://jiangshr-mjl.github.io/blog/).
 
 ## Local development
 
@@ -11,7 +11,7 @@ bundle install
 bundle exec jekyll serve --host 127.0.0.1
 ```
 
-Open `http://127.0.0.1:4000`. Build and check the generated links, RSS, headings, and exclusions:
+Open `http://127.0.0.1:4000/blog/`. Build and check the generated links, RSS, headings, and exclusions:
 
 On this Windows workspace, `./scripts/preview.ps1` also finds the portable Ruby tools in the sibling `../.tools/` directory. Use `./scripts/preview.ps1 -BuildOnly` to build. This helper serves without file watching; restart it after edits. It does not change system settings.
 
@@ -73,7 +73,7 @@ Write the body immediately below the front matter. The layout renders the title:
 
 ## URL compatibility
 
-These existing public URLs are fixed explicitly in article front matter:
+Keep the `/blog` prefix in `baseurl`. Use `relative_url` for internal links and images, for example `![Cloud]({{ '/images/cloud.png' | relative_url }})`. Use `absolute_url` for RSS and canonical URLs. These article paths are fixed in front matter, relative to the blog:
 
 - `/others/2026/09/24/my-first-post.html`
 - `/recording/2026/09/27/Recording1-26年9月回顾.html`
@@ -82,7 +82,7 @@ The second permalink deliberately keeps the old filename even though the Markdow
 
 ## Preview and publishing
 
-The redesign is local until the intended changes are committed and pushed to the repository's existing GitHub Pages publishing source. Review existing article edits separately before publishing; do not include drafts accidentally. Keep the current Pages configuration. To roll back the visual update, revert only the redesign commit, preserving content commits.
+GitHub Pages publishes the root of the `main` branch in `Jiangshr-mjl/blog`. Check the staged changes for drafts before pushing. The `Jiangshr-mjl.github.io` repository is for the personal homepage. The RSS feed is at [blog/feed.xml](https://jiangshr-mjl.github.io/blog/feed.xml).
 
 ## Visual checks
 
